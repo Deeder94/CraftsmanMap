@@ -807,3 +807,5 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 /* CraftsmanMap wordmark and tagline — responsive on narrow screens. */
 .dialog-global-brand .brand-tagline { margin: 3px 0 0; color: #66706a; font-size: .83rem; line-height: 1.4; font-weight: 500; }
 @media (max-width: 430px) { .sidebar .brand small { max-width: 240px; font-size: .65rem; line-height: 1.22; overflow-wrap: break-word; } .dialog-global-brand strong { font-size: 1.2rem; } }
+
+.location-note{margin-top:5px;font-size:12px}.location-note a,.address-note a{text-decoration:underline}

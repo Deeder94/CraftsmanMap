@@ -20,9 +20,13 @@
 <link href="./assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="./assets/app-icon-192.png" rel="apple-touch-icon" sizes="192x192"/>
 <link href="./site.webmanifest" rel="manifest"/>
-<link href="./assets/styles.css?v=cmap1.5" rel="stylesheet"/>
+<link href="./assets/styles.css?v=20261229prod1" rel="stylesheet"/>
+<link rel="canonical" href="https://craftsmanmap.com/">
+<meta property="og:url" content="https://craftsmanmap.com/">
+<meta name="robots" content="index,follow">
 </head>
 <body>
+
 <a class="skip-link" href="#map">Skip to map</a>
 <div class="app-shell">
 <aside aria-label="Find businesses" class="sidebar" id="sidebar">
@@ -55,6 +59,7 @@
 <span aria-hidden="true">⌖</span> Search the map
           </button>
 <p aria-live="polite" class="field-help" id="radius-help" role="status">Press the button and choose a point on the map to start searching.</p>
+<p class="field-help location-note">The location button requests permission and moves the map. We do not store a location history. <a href="./privacy.html#position">How your location is used</a></p>
 <div class="map-action-row">
 <button class="text-button" hidden="" id="show-search-area" type="button">Show search area</button>
 <button class="text-button danger-text" hidden="" id="clear-radius-search" type="button">Clear search</button>
@@ -62,10 +67,11 @@
 <details class="address-lookup" id="address-lookup-details" open=""><summary class="address-lookup-summary">Search by address or place</summary>
 <label for="address-input">Address or place</label>
 <form autocomplete="off" class="address-search-form" id="address-search-form">
-<input aria-describedby="address-search-note" id="address-input" maxlength="150" minlength="2" placeholder="e.g. 10 Downing Street, London" type="search"/>
+<input aria-describedby="address-search-note" disabled="" id="address-input" maxlength="150" minlength="2" placeholder="e.g. 10 Downing Street, London" type="search"/>
 <button disabled="" id="address-submit" type="submit">Find address</button>
 </form>
-<p class="address-note" id="address-search-note">The address is sent only when you select Find address.</p>
+<p class="address-note" id="address-search-note">Your address is sent to Photon only when you select Find address.</p>
+<p class="address-note">Address data: <a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">Photon</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
 <div aria-live="polite" class="address-results" hidden="" id="address-results"></div>
 </details>
 </section>
@@ -128,6 +134,6 @@
 <noscript>CraftsmanMap requires JavaScript to display the map.</noscript>
 <script src="./assets/bootstrap.js"></script>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js"></script>
-<script src="./assets/app.js?v=cmap1.5" type="module"></script>
+<script src="./assets/app.js?v=20261229prod1" type="module"></script>
 </body>
 </html>

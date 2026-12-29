@@ -35,9 +35,6 @@ export function overtureSources(config, locationLike, release = config.overtureR
   const s3 = `https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/${release}/places.pmtiles`;
   const cdn = `https://tiles.overturemaps.org/${release}/places.pmtiles`;
   add(s3, 'S3');
-  if (isLocalServer(locationLike)) {
-    add(`${locationLike.origin}/api/overture/${release}/places.pmtiles`, 'Local fallback relay');
-  }
   add(cdn, 'CDN');
   return sources;
 }

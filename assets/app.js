@@ -1,5 +1,5 @@
 import { isSuppressedListing } from './listing-suppression.js';
-import { CONFIG } from './config.js?v=global1.5';
+import { CONFIG } from './config.js?v=20261229prod1';
 import { overtureSources, eligibleOvertureReleases, describeOvertureFailure } from './overture-sources.js';
 import {
   CATEGORIES, mightMatchCategory, classifyPlace, classifyPlaceDetailed, isUsablePlace, firstWebsite,
@@ -8,7 +8,8 @@ import {
 import {
   bboxForRadius, circlePolygon, haversineMeters, tilesForRadius, mvtPointToLngLat, deadlineForRadiusSearch
 } from './radius-search.js';
-import { fetchAddressChoices } from './address-search.js';
+import { fetchAddressChoices } from './address-search.js?v=20261229prod1';
+import { stripLegacyMapHash } from './location-privacy.js?v=20261229prod1';
 
 const $ = (sel) => document.querySelector(sel);
 let maplibregl = null;
@@ -191,7 +192,10 @@ async function selectOvertureArchive(directoryCache) {
           timer = setTimeout(() => reject(new Error('OVERTURE_HEADER_TIMEOUT')), 10000);
         });
         return Promise.race([descriptor.archive.getHeader(), timeout])
-          .then(header => ({descriptor, header}))
+          .then(header => {
+            if (header.tileType !== 1 || header.minZoom > CONFIG.radiusSearchZoom || header.maxZoom < CONFIG.radiusSearchZoom) throw new Error('OVERTURE_MVT_ZOOM_INCOMPATIBLE');
+            return {descriptor, header};
+          })
           .finally(() => clearTimeout(timer));
       };
       const direct = descriptors.filter(item => item.name !== 'Local fallback relay');
@@ -229,6 +233,7 @@ function startOvertureSelection() {
 }
 
 function initMap() {
+  stripLegacyMapHash(window.location, window.history);
   if (!maplibregl?.Map || !maplibregl?.addProtocol) {
     setStatus('The MapLibre map engine could not load. Check your internet connection and refresh.', 'error');
     window.HK_BOOT?.fail?.('MapLibre failed to load.');
@@ -258,7 +263,8 @@ function initMap() {
     maxZoom: 19,
     attributionControl: false,
     renderWorldCopies: true,
-    hash: true
+    locale: {'GeolocateControl.FindMyLocation': 'Find my location – requests location permission; no application location history'},
+    hash: false
   });
   state.map = map;
 
@@ -273,7 +279,9 @@ function initMap() {
 
   map.on('load', () => {
     $('#search-map-center').disabled = false;
+    $('#address-input').disabled = false;
     $('#address-submit').disabled = false;
+    $('#address-search-note').textContent = 'Your address is sent to Photon only when you select Find address.';
     map.addSource('search-area', {
       type: 'geojson',
       data: {type: 'FeatureCollection', features: []}
@@ -1577,6 +1585,7 @@ async function submitAddressLookup(event) {
   }
   const query = input.value.trim();
   clearAddressChoices();
+
   if (query.length < 2) {
     $('#address-search-note').textContent = 'Enter at least two characters of an address or place.';
     input.focus();
@@ -1620,7 +1629,9 @@ async function submitAddressLookup(event) {
     if (token !== state.addressLookup.token) return;
     $('#address-search-note').textContent = error?.name === 'AbortError'
       ? 'The address lookup timed out. Try again or choose a point on the map.'
-      : 'Address lookup failed. Choose a location on the map instead.';
+      : error?.message === 'ADDRESS_HTTP_429'
+        ? 'Photon is temporarily limiting address searches. Wait a little or choose a point on the map.'
+        : 'Address lookup failed. Choose a location on the map instead.';
   } finally {
     if (token === state.addressLookup.token) {
       state.addressLookup.busy = false;
@@ -1690,7 +1701,7 @@ function bindUi() {
   $('#address-search-form').addEventListener('submit', submitAddressLookup);
   $('#address-input').addEventListener('input', () => {
     clearAddressChoices();
-    $('#address-search-note').textContent = 'Your address is submitted only when you select Find address.';
+    $('#address-search-note').textContent = 'Your address is sent to Photon only when you select Find address.';
   });
   $('#radius-select').addEventListener('change', (event) => {
     const requested = Number(event.target.value);

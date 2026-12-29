@@ -11,9 +11,9 @@ CraftsmanMap reads the Overture Maps Places theme from Overture's published PMTi
 Overture Places uses multiple upstream datasets and is published under permissive licenses depending on source. Current source-specific attribution is maintained by Overture at:
 https://docs.overturemaps.org/attribution/
 
-Relevant notices for the configured 2026-10-21.0 release include:
+Places sources as listed by Overture on 2026-12-28 (verify again for new releases). For source-specific attribution, see the official attribution page above and December release notes: https://docs.overturemaps.org/blog/2026/12/16/release-notes/.
 
-- Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC and BrightQuery data: CDLA Permissive 2.0 as documented by Overture.
+- Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery, Birdeye, Uberall and OpenTravel Alliance data: CDLA Permissive 2.0 as documented by Overture.
 - AllThePlaces: CC0 1.0 as documented by Overture.
 - Foursquare: Apache License 2.0. Copyright 2024 Foursquare Labs, Inc. All rights reserved. Foursquare data was transformed to the Overture schema. Overture documents the change date as 2026-03-18.
 
@@ -65,6 +65,6 @@ Used by `@mapbox/vector-tile` to decode Protocol Buffer data. The browser fetche
 
 Based on the original Swedish Hantverkarkartan project. The operator reserves rights to original application code to the extent owned. No new open-source licence is granted by this release. This does not revoke rights that may have been validly granted for underlying code in any earlier Hantverkarkartan version. Third-party licences continue to apply to the relevant libraries and source datasets.
 
-## Photon address search
+## Photon (optional address search)
 
-Photon is an open-source geocoder based on OpenStreetMap. The public Photon server is a demonstration service subject to rate limiting and availability restrictions. See https://github.com/komoot/photon.
+Address queries use the Photon public demo for occasional searches. Photon is open-source and uses OpenStreetMap data. Documentation: https://github.com/komoot/photon; demo: https://photon.komoot.io/; data attribution: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. No availability guarantee.

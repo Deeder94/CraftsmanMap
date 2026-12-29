@@ -1,0 +1,51 @@
+name: Overture Places – daily release and range check
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe Overture byte ranges, CORS and release calendar
+        run: python tools/overture_watch.py --config assets/config.js --output monitor.json --origin https://craftsmanmap.com
+      - name: Report actionable warning without deploying untested versions
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,pathlib
+          f=pathlib.Path('monitor.json')
+          if not f.exists():
+              print('Monitor failed without report. See workflow logs.');raise SystemExit(1)
+          data=json.loads(f.read_text(encoding='utf-8'))
+          issues=data.get('issues',[])
+          if not issues:
+              print('Current Overture archive healthy; no new candidate.');raise SystemExit(0)
+          title='Overture: review archive, schema or upcoming expiry'
+          q=subprocess.run(['gh','issue','list','--state','open','--limit','100','--json','title'],capture_output=True,text=True)
+          if q.returncode:print('GH issue list failed',q.stderr);raise SystemExit(1)
+          if any(x['title']==title for x in json.loads(q.stdout)):
+              print('Existing open review issue; no duplicate created.');raise SystemExit(0)
+          body='Automated daily check. No code change was made.\n\n'+json.dumps(data,indent=2)+'\n\nBefore changing releases, verify layer `place`, categories, z14, CORS, multi-location searches, and browser behavior.'
+          r=subprocess.run(['gh','issue','create','--title',title,'--body',body],capture_output=True,text=True)
+          print(r.stdout or r.stderr)
+          raise SystemExit(r.returncode)
+          PY
+      - name: Keep daily result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: overture-monitor
+          path: monitor.json
+          retention-days: 7
+          if-no-files-found: warn

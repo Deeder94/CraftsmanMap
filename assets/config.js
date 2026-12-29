@@ -1,17 +1,17 @@
 export const CONFIG = Object.freeze({
   appName: 'CraftsmanMap',
-  appVersion: '2026.11.12-global-en-v1.5-sources-and-accountability',
+  appVersion: '2026.12.29-global1.8-photon',
   countryName: 'Worldwide',
-  overtureRelease: '2026-10-21.0',
-  // Public launch requires a controlled same-origin range-capable PMTiles endpoint.
-  // Leave blank for LOCAL DEVELOPMENT ONLY; published Overture tiles are not production-guaranteed.
+  overtureRelease: '2026-12-16.0',
+  // Recommended for reliable production: a controlled same-origin range-capable PMTiles endpoint.
+  // When blank, use public inspection tiles as a best-effort source; no availability guarantee.
   productionPlacesUrl: '',
   // Fallback releases must not be mixed into a single query.
-  overtureFallbackReleases: ['2026-09-23.1'],
-  overturePlacesCdnUrl: 'https://tiles.overturemaps.org/2026-10-21.0/places.pmtiles',
-  overturePlacesUrl: 'https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-10-21.0/places.pmtiles',
+  overtureFallbackReleases: ['2026-11-18.0'],
+  overturePlacesCdnUrl: 'https://tiles.overturemaps.org/2026-12-16.0/places.pmtiles',
+  overturePlacesUrl: 'https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/places.pmtiles',
   baseStyleUrl: 'https://tiles.openfreemap.org/styles/liberty',
-  // Photon public demo: for local testing only. Production requires own/licensed geocoder.
+  // Public Photon demo: occasional, explicitly submitted searches only.
   addressSearchUrl: 'https://photon.komoot.io/api',
   minimumConfidence: 0.55,
   initialView: { center: [8.0, 26.0], zoom: 1.8 },
